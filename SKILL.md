@@ -9,6 +9,8 @@ Il risultato sono slide 1080 × 1350 già viste e controllate, con la loro capti
 
 Questa è la versione pubblica: il metodo e gli strumenti, senza le pagine interne della redazione. Regole grafiche, format e piattaforma di pubblicazione sono quelle del tuo progetto: se le hai scritte, leggile prima e, dove dicono cose diverse da questa skill, valgono loro.
 
+Nei comandi, `<skill>` è la cartella di questa skill (quella che contiene questo file).
+
 ## Prima di cominciare: leggere
 
 - Le regole grafiche, la lista dei format e il playbook editoriale del progetto.
@@ -93,7 +95,7 @@ Ogni carosello si chiude con una proposta di caption, in inglese.
 Il montaggio video è in `scripts/montaggio.py`: taglia le riprese, chiama il tuo progetto Remotion, porta a −14 LUFS, codifica per Instagram. In ogni cartella di lavoro bastano `lavoro.json` (formato nell'intestazione dello script) e `sorgenti/`. Il progetto Remotion si indica con la chiave `motion` di `lavoro.json` o con la variabile `HOUZE_MOTION`.
 
 ```bash
-python3 -I ~/.claude/skills/houze-radar-caroselli/scripts/montaggio.py <lavoro>/lavoro.json --provino
+python3 -I <skill>/scripts/montaggio.py <lavoro>/lavoro.json --provino
 ```
 
 - `--provino` mostra i ritagli prima di montare. Senza, monta tutto; aggiungendo dei numeri, solo quelle slide.
@@ -104,7 +106,7 @@ Nei video il DJ sta al centro dell'inquadratura, l'audio c'è dal primo fotogram
 ### 4. Controllare gli export
 
 ```bash
-python3 -I ~/.claude/skills/houze-radar-caroselli/scripts/controlla.py <cartella-export> --tavola <tavola.jpg>
+python3 -I <skill>/scripts/controlla.py <cartella-export> --tavola <tavola.jpg>
 ```
 
 Controlla numero di slide, misure, codec, audio dall'inizio e volume, e compone i primi fotogrammi in una tavola. Poi guarda la tavola e qualche fotogramma a metà di ogni video: lo script non vede testo che copre il soggetto, ritagli sbagliati, DJ fuori centro o refusi. Il tuo giudizio sull'immagine è il controllo che conta.
